@@ -1,0 +1,21 @@
+{
+  "name": "quotefinder",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ClaudioBardales/quoteFinder.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ClaudioBardales/quoteFinder/issues"
+  },
+  "homepage": "https://github.com/ClaudioBardales/quoteFinder#readme"
+}
