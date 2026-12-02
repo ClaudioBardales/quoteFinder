@@ -1,0 +1,59 @@
+<%- include("partials/header.ejs") %>
+
+<h1>Search Results</h1>
+
+<% if (quotes.length === 0) { %>
+  <p>No quotes found.</p>
+<% } %>
+
+<% quotes.forEach((q) => { %>
+  <blockquote>
+    <p>"<%= q.quote %>"</p>
+    <p>
+  —
+  <a href="#" class="author-link" id="<%= q.authorId %>">
+    <%= q.firstName %> <%= q.lastName %>
+  </a>
+</p>
+  </blockquote>
+<% }) %>
+
+<hr>
+
+<div class="modal fade" id="authorModal" tabindex="-1"
+     aria-labelledby="authorModalLabel" aria-hidden="true">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="authorModalLabel">
+          Author Information
+        </h1>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close">
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="authorInfo"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<a href="/">Search again</a>
+<script src="/js/scripts.js"></script>
+<%- include("partials/footer.ejs") %>
