@@ -1,5 +1,6 @@
 import express from "express";
 import mysql from "mysql2/promise";
+import "dotenv/config";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -8,11 +9,11 @@ app.set("view engine", "ejs");
 app.use(express.static("public"));
 
 const conn = await mysql.createPool({
-  host: "alv4v3hlsipxnujn.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
-  user: "p4ti31j0y7m9uzh7",
-  password: "gc2ujbkwdzz2dphf",
-  database: "fun3yxubd15h9cpc",
-  port: 3306,
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: Number(process.env.DB_PORT || 3306),
   connectionLimit: 5
 });
 
