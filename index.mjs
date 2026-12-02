@@ -2,7 +2,7 @@ import express from "express";
 import mysql from "mysql2/promise";
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.set("view engine", "ejs");
 app.use(express.static("public"));
@@ -119,6 +119,6 @@ app.get("/searchByLikes", async (req, res) => {
   res.render("results", { quotes: rows });
 });
 
-app.listen(port, () => {
+app.listen(port, "0.0.0.0", () => {
   console.log(`Server running at http://localhost:${port}`);
 });
